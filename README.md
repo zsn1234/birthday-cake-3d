@@ -20,7 +20,7 @@
 ### 在线预览（开发）
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/birthday-cake-3d.git
+git clone https://github.com/zsn1234/birthday-cake-3d.git
 cd birthday-cake-3d
 python -m http.server 8080
 ```

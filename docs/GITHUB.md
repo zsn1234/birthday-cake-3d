@@ -9,7 +9,7 @@ git init
 git add .
 git commit -m "feat: interactive 3D birthday cake (sailor & sporty themes)"
 git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/birthday-cake-3d.git
+git remote add origin https://github.com/zsn1234/birthday-cake-3d.git
 git push -u origin main
 ```
 
@@ -27,7 +27,7 @@ gh repo create birthday-cake-3d --public --source=. --remote=origin --push
 1. 仓库 **Settings** → **Pages**
 2. **Build and deployment** → Source 选 **GitHub Actions**
 3. 推送代码后，Actions 会自动部署
-4. 访问：`https://YOUR_USERNAME.github.io/birthday-cake-3d/`
+4. 访问：<https://zsn1234.github.io/birthday-cake-3d/>
 
 在线版需通过上述网址打开；吹蜡烛麦克风在 HTTPS 下可用。
 
