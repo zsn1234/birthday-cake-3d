@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>生日快乐 · 选择蛋糕</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="hub party-ui">
+  <div class="stars"></div>
+
+  <header>
+    <h1>🎂 生日快乐 🎂</h1>
+    <p>两款 3D 互动生日蛋糕：航海风与运动风。可在线预览，也可打包成 exe 送给朋友。</p>
+  </header>
+
+  <div class="pick-grid">
+    <a class="pick-card theme-sailor" href="friend1.html">
+      <div class="card-cover" aria-hidden="true"></div>
+      <span class="emoji">⚓</span>
+      <h2>祝小明生日快乐</h2>
+      <p>航海风 · 生日海报</p>
+    </a>
+    <a class="pick-card theme-sporty" href="friend2.html">
+      <div class="card-cover" aria-hidden="true"></div>
+      <span class="emoji">🏃</span>
+      <h2>祝小红生日快乐</h2>
+      <p>运动风 · 生日海报</p>
+    </a>
+  </div>
+
+  <p class="hub-footer">用浏览器打开后，选一款蛋糕送上祝福吧 🎂</p>
+
+  <script type="module">
+    import { FRIENDS } from "./js/config.js";
+    document.querySelectorAll(".pick-card").forEach((card, i) => {
+      const f = FRIENDS[i];
+      if (!f) return;
+      card.classList.add(f.themeClass);
+      card.querySelector(".emoji").textContent = f.emoji;
+      card.querySelector("h2").textContent = f.wish || f.title;
+      const desc = card.querySelector("p");
+      if (desc && f.cardDesc) desc.textContent = f.cardDesc;
+    });
+  </script>
+</body>
+</html>

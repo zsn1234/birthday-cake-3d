@@ -1,0 +1,29 @@
+# 构建产物
+/dist/
+/build/
+__pycache__/
+*.pyc
+*.spec.bak
+
+# 可执行文件（本地生成，勿提交）
+*.exe
+
+# 编辑器 / 系统
+.cursor/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# 旧资源名（已改为 poster-sporty.png）
+assets/poster-xinxia.png
+
+# 个人打包 zip
+*.zip
+
+# 个人说明（仓库使用通用 README）
+使用说明-响木天音.txt
+使用说明-过劳.txt
+使用说明-发给好友.txt
+
+# 本地私密配置（若你从 example 复制后不想公开）
+# js/config.private.js

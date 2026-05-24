@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>3D 测试页</title>
+  <style>
+    body { margin: 0; background: #1a1a2e; color: #fff; font-family: sans-serif; }
+    #info { padding: 12px; text-align: center; }
+    canvas { display: block; width: 100vw; height: calc(100vh - 48px); }
+  </style>
+</head>
+<body>
+  <p id="info">加载中…</p>
+  <canvas id="c"></canvas>
+  <script src="vendor/three.min.js"></script>
+  <script>
+    const info = document.getElementById("info");
+    const canvas = document.getElementById("c");
+    if (!window.THREE) {
+      info.textContent = "Three.js 未加载 — 请用 python -m http.server 8080 打开 http://localhost:8080/test.html";
+    } else {
+      try {
+        const THREE = window.THREE;
+        const r = new THREE.WebGLRenderer({ canvas, antialias: true });
+        r.setSize(canvas.clientWidth, canvas.clientHeight);
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x2563eb);
+        const cam = new THREE.PerspectiveCamera(50, canvas.clientWidth / canvas.clientHeight, 0.1, 100);
+        cam.position.z = 4;
+        scene.add(new THREE.AmbientLight(0xffffff, 0.8));
+        const light = new THREE.DirectionalLight(0xffffff, 1);
+        light.position.set(2, 3, 4);
+        scene.add(light);
+        const cake = new THREE.Mesh(
+          new THREE.CylinderGeometry(1, 1.1, 0.8, 32),
+          new THREE.MeshStandardMaterial({ color: 0xff85a2 })
+        );
+        scene.add(cake);
+        info.textContent = "✅ 3D 正常！若此页有粉色圆柱，说明浏览器和 Three.js 没问题，请再打开 friend1.html";
+        function loop() {
+          cake.rotation.y += 0.01;
+          r.render(scene, cam);
+          requestAnimationFrame(loop);
+        }
+        loop();
+      } catch (e) {
+        info.textContent = "3D 错误: " + e.message;
+      }
+    }
+  </script>
+</body>
+</html>

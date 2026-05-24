@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>祝小红生日快乐</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="theme-sporty">
+  <div class="theme-backdrop" aria-hidden="true"></div>
+
+  <div class="page-header">
+    <a class="back-link" href="index.html">← 返回</a>
+    <h1 id="pageTitle">🏃 祝小红生日快乐</h1>
+    <span class="spacer"></span>
+  </div>
+  <p class="subtitle">运动生日赛场 · 跑道与看台 · 拖动旋转 · 按住「吹蜡烛」</p>
+  <p id="boot-status" class="boot-status"></p>
+
+  <nav class="step-guide" aria-label="互动步骤">
+    <span class="step-item active" data-step="blow">① 吹蜡烛</span>
+    <span class="step-item" data-step="pull">② 拔蜡烛</span>
+    <span class="step-item" data-step="eat">③ 吃蛋糕</span>
+  </nav>
+
+  <main class="cake-main">
+    <article class="cake-card">
+      <div class="canvas-wrap">
+        <div class="canvas-frame" aria-hidden="true"></div>
+        <p class="birthday-watermark" aria-hidden="true">生日快乐</p>
+        <canvas></canvas>
+        <span class="hint">拖动旋转蛋糕 · 滚轮缩放</span>
+      </div>
+      <div class="blow-bar-wrap">
+        <label>吹气力度</label>
+        <div class="blow-bar"><div class="blow-fill"></div></div>
+      </div>
+      <p class="status">蜡烛亮着，许个愿吧～</p>
+      <div class="controls">
+        <button class="btn-blow" data-action="blow">🌬️ 吹蜡烛</button>
+        <button class="btn-pull" data-action="pull" disabled>🕯️ 拔掉蜡烛</button>
+        <button class="btn-eat" data-action="eat" disabled>😋 吃蛋糕</button>
+        <button class="btn-reset" data-action="reset">♻️ 复原</button>
+      </div>
+    </article>
+  </main>
+
+  <section class="player-panel">
+    <h3>🎵 生日快乐歌</h3>
+    <p id="loopHint" style="text-align:center;font-size:0.8rem;opacity:0.65;margin:-0.5rem 0 0.8rem;">🔁 循环播放中</p>
+    <div class="player-controls">
+      <button class="player-btn" id="btnRewind" title="后退5秒">⏪</button>
+      <button class="player-btn main" id="btnPlay" title="播放/暂停">▶️</button>
+      <button class="player-btn" id="btnForward" title="前进5秒">⏩</button>
+      <div class="progress-wrap">
+        <span class="time" id="timeCurrent">0:00</span>
+        <input type="range" id="seekBar" min="0" max="1000" value="0" />
+        <span class="time" id="timeTotal">0:00</span>
+      </div>
+      <div class="volume-wrap">
+        <span>🔊</span>
+        <input type="range" class="vol" id="volumeBar" min="0" max="100" value="70" />
+      </div>
+    </div>
+  </section>
+
+  <script>
+    window.__setBoot = function (m) {
+      var el = document.getElementById("boot-status");
+      if (el) el.textContent = m || "";
+    };
+    window.__setBoot("正在加载 Three.js…");
+    window.__threeFailed = function () {
+      window.__setBoot("Three.js 加载失败，请检查网络");
+      var wrap = document.querySelector(".canvas-wrap");
+      if (wrap) {
+        wrap.innerHTML = "<p style='padding:2rem;text-align:center;color:#fecaca'>无法加载 3D 库。<br>请用 <code>python -m http.server 8080</code> 后访问<br><a href='http://localhost:8080/friend2.html'>http://localhost:8080/friend2.html</a></p>";
+      }
+    };
+  </script>
+  <script src="vendor/three.min.js" onload="window.__setBoot('Three.js 已就绪（本地）')" onerror="window.__threeFailed()"></script>
+  <script type="module">
+    window.__setBoot("加载蛋糕程序…");
+    try {
+      const { initCakePage } = await import("./js/cake-page.js");
+      await initCakePage(1);
+    } catch (e) {
+      console.error(e);
+      window.__setBoot("失败: " + (e.message || e));
+      var wrap = document.querySelector(".canvas-wrap");
+      if (wrap) {
+        wrap.innerHTML = "<p style='padding:2rem;text-align:center;color:#fecaca'>加载失败：" + (e.message || e) + "</p>";
+      }
+    }
+  </script>
+</body>
+</html>
